@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: AhmedNGalal/platform-gates/.github/workflows/deploy-gate.yml@0000000000000000000000000000000000000000
+    uses: AhmedNGalal/platform-gates/.github/workflows/deploy-gate.yml@9bfc5c8f6e746165f47f83f5e407ba76e63742c2
     with:
       provider: webhook
       environment: production
