@@ -1,0 +1,23 @@
+name: dark-factory-security
+
+# Tier 1 caller workflow — pin the exact 40-char commit SHA of AhmedNGalal/platform-gates.
+# Never use floating branch refs or inherit all repository secrets.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: read
+
+jobs:
+  tier-1:
+    uses: AhmedNGalal/platform-gates/.github/workflows/tier-1.yml@0000000000000000000000000000000000000000
+    with:
+      gates_repo: AhmedNGalal/platform-gates
+      gates_ref: 0000000000000000000000000000000000000000
+    secrets:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
